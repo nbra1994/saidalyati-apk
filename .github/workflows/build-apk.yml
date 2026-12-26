@@ -39,7 +39,9 @@ jobs:
         run: node scripts/setup-android.mjs
 
       - name: Generate App Icons
-        run: npx capacitor-assets generate --android --iconBackgroundColor '#0B2560'
+        run: |
+          cp assets/icon-only.png assets/icon-background.png
+          npx capacitor-assets generate --android --iconBackgroundColor '#0B2560'
 
       - name: Sync Android
         run: npx cap sync android
